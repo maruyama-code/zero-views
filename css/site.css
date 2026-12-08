@@ -311,3 +311,30 @@ button:focus-visible, a:focus-visible { outline: 2px solid #111111; outline-offs
 @media (prefers-reduced-motion: reduce) {
   .view-draw .meter i { animation: none; width: 72%; }
 }
+
+/* こすくまのくまロゴ（株式会社こすくま ホームページへのリンク） */
+.brand {
+  --bear-h: 28px;
+  --bear-w: calc(var(--bear-h) * 360 / 247);
+  --tap-w: max(44px, var(--bear-w));
+  --tap-h: max(44px, var(--bear-h));
+  position: absolute;
+  z-index: 5;
+  left: calc(16px + env(safe-area-inset-left, 0px) - (var(--tap-w) - var(--bear-w)) / 2);
+  top: calc(max(12px, env(safe-area-inset-top, 0px)) + 24px - var(--tap-h) / 2);
+  width: var(--tap-w);
+  height: var(--tap-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand img {
+  display: block;
+  width: var(--bear-w);
+  height: var(--bear-h);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.view-history .brand { display: none; }
